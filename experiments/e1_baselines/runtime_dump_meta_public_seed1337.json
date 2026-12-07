@@ -1,0 +1,32 @@
+{
+  "tag": "public_seed1337",
+  "dataset": "public",
+  "bank": "/deepet/police_ai_video/experiments/ccad_yolo26n_public_coco/evidence/coco_lpccad_handheld_v1/evidence_bank.jsonl",
+  "bank_sha256": "7b1fbabf669aeb7c6e633f9ec1f50c36ee21db626e716d6d28de118823f12cde",
+  "data": "/deepet/police_ai_video/experiments/ccad_yolo26n_public_coco/yolo_dataset_v1/dataset.yaml",
+  "adapter_sha256": "caea921e94f11467721e7aa223fe6760e0c9b67f2736410aadf20ac39b1ac118",
+  "trainer_sha256": "1750924604eb9c1b2fc7ea0384d540bb716ee52db762357631cd8e1b85d1d28d",
+  "ultralytics": "8.4.24",
+  "torch": "2.6.0+cu124",
+  "iou_match_thr_default": [
+    0.999
+  ],
+  "n_images": 34765,
+  "n_batches": 2173,
+  "e1_box_rows_indexed": 10476,
+  "e1_cls_rows_indexed": 9504,
+  "imgsz": 960,
+  "rect": false,
+  "augment": true,
+  "workers_effective": 0,
+  "transforms": "Compose(Compose(<ultralytics.data.augment.Mosaic object at 0x7fc6a9b05b40>, <ultralytics.data.augment.CopyPaste object at 0x7fc5998cd990>, <ultralytics.data.augment.RandomPerspective object at 0x7fc5998cd870>), <ultralytics.data.augment.MixUp object at 0x7fc5998cdab0>, <ultralytics.data.augment.CutMix object at 0x7fc5998cd9f0>, <ultralytics.data.augment.Albumentations object at 0x7fc5998ce0b0>, <ultralytics.data.augment.RandomHSV object at 0x7fc598e55a20>, <ultralytics.data.augment.RandomFlip object at 0x7fc589239d20>, <ultralytics.data.augment.RandomFlip object at 0x7fc589239f00>, <ultralytics.data.augment.Format object at 0x7fc589239ed0>)",
+  "images_iterated": 34765,
+  "labels_iterated": 11319,
+  "gate_admitted": 7123,
+  "gt_uid_kinds": {
+    "no_teacher": 254,
+    "unmatched": 3942,
+    "matched": 7123
+  },
+  "elapsed_s": 1429.6
+}

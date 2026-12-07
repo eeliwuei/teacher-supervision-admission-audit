@@ -1,0 +1,416 @@
+{
+ "dataset": "public",
+ "n_rows": 10476,
+ "rejected": 3353,
+ "base_rejection_rate": 0.32006491027109585,
+ "features": {
+  "+geom": [
+   "cls",
+   "shape",
+   "aspect_ratio_bin",
+   "coco_area_scale",
+   "resolution_family",
+   "teacher_conf_quartile",
+   "resize_ceil_ne_round",
+   "anisotropic_scale_flag"
+  ],
+  "metadata-only": [
+   "cls",
+   "shape",
+   "aspect_ratio_bin",
+   "coco_area_scale",
+   "resolution_family",
+   "teacher_conf_quartile"
+  ]
+ },
+ "results": [
+  {
+   "method": "1 TFDV-style volume & schema check",
+   "featureset": "bank",
+   "alert": "No",
+   "runtime_ms": 1.621057017473504,
+   "flagged": 0,
+   "precision": NaN,
+   "recall": 0.0,
+   "f1": 0.0,
+   "mechanism_feature_purity": NaN,
+   "slices_with_geom_predicate_frac": NaN,
+   "root_cause_verified_frac": 0.0,
+   "root_cause_specificity": "none",
+   "checks": {
+    "non_empty_supervision": true,
+    "all_classes_present": true,
+    "finite_bbox": true,
+    "teacher_prob_in_[0,1]": true
+   }
+  },
+  {
+   "method": "2 Static self-consistency audit",
+   "featureset": "adapter",
+   "alert": "No",
+   "runtime_ms": 1824.7633340070024,
+   "flagged": 0,
+   "precision": NaN,
+   "recall": 0.0,
+   "f1": 0.0,
+   "mechanism_feature_purity": NaN,
+   "slices_with_geom_predicate_frac": NaN,
+   "root_cause_verified_frac": 0.0,
+   "root_cause_specificity": "none",
+   "self_iou_min": 1.0
+  },
+  {
+   "method": "3 Slice Finder (lattice, d>=0.2, Bonferroni)",
+   "featureset": "+geom",
+   "alert": "Yes",
+   "runtime_ms": 68.99778899969533,
+   "flagged": 6578,
+   "precision": 0.5097294010337489,
+   "recall": 1.0,
+   "f1": 0.6752592890947537,
+   "mechanism_feature_purity": 0.4,
+   "slices_with_geom_predicate_frac": 0.4,
+   "root_cause_verified_frac": 0.0,
+   "root_cause_specificity": "correlational slice",
+   "n_tests": 34
+  },
+  {
+   "method": "4 SliceLine (alpha=0.95, depth<=3)",
+   "featureset": "+geom",
+   "alert": "Yes",
+   "runtime_ms": 35.277388989925385,
+   "flagged": 3942,
+   "precision": 0.8505834601725013,
+   "recall": 1.0,
+   "f1": 0.9192597669636737,
+   "mechanism_feature_purity": 0.4,
+   "slices_with_geom_predicate_frac": 0.4,
+   "root_cause_verified_frac": 0.0,
+   "root_cause_specificity": "correlational slice",
+   "n_evaluated": 99
+  },
+  {
+   "method": "5 DivExplorer (sup>=0.02, eps=0.01)",
+   "featureset": "+geom",
+   "alert": "Yes",
+   "runtime_ms": 194.67111802077852,
+   "flagged": 2641,
+   "precision": 0.9962135554714123,
+   "recall": 0.7846704443781688,
+   "f1": 0.877877877877878,
+   "mechanism_feature_purity": 0.2,
+   "slices_with_geom_predicate_frac": 0.6,
+   "root_cause_verified_frac": 0.0,
+   "root_cause_specificity": "correlational slice",
+   "n_itemsets": 1020
+  },
+  {
+   "method": "3 Slice Finder (lattice, d>=0.2, Bonferroni)",
+   "featureset": "metadata-only",
+   "alert": "Yes",
+   "runtime_ms": 61.68616400100291,
+   "flagged": 6650,
+   "precision": 0.47398496240601506,
+   "recall": 0.9400536832687146,
+   "f1": 0.6302109367189843,
+   "mechanism_feature_purity": 0.0,
+   "slices_with_geom_predicate_frac": 0.0,
+   "root_cause_verified_frac": 0.0,
+   "root_cause_specificity": "correlational slice",
+   "n_tests": 30
+  },
+  {
+   "method": "4 SliceLine (alpha=0.95, depth<=3)",
+   "featureset": "metadata-only",
+   "alert": "Yes",
+   "runtime_ms": 27.364559995476156,
+   "flagged": 5720,
+   "precision": 0.5861888111888112,
+   "recall": 1.0,
+   "f1": 0.7391160586355119,
+   "mechanism_feature_purity": 0.0,
+   "slices_with_geom_predicate_frac": 0.0,
+   "root_cause_verified_frac": 0.0,
+   "root_cause_specificity": "correlational slice",
+   "n_evaluated": 66
+  },
+  {
+   "method": "5 DivExplorer (sup>=0.02, eps=0.01)",
+   "featureset": "metadata-only",
+   "alert": "Yes",
+   "runtime_ms": 98.3352760085836,
+   "flagged": 1889,
+   "precision": 0.9036527263102171,
+   "recall": 0.5090963316433045,
+   "f1": 0.6512781381152232,
+   "mechanism_feature_purity": 0.0,
+   "slices_with_geom_predicate_frac": 0.0,
+   "root_cause_verified_frac": 0.0,
+   "root_cause_specificity": "correlational slice",
+   "n_itemsets": 475
+  },
+  {
+   "method": "6 Admission Accounting (ours)",
+   "featureset": "2-pass runtime + counterfactual geometry",
+   "alert": "Yes",
+   "runtime_ms": 539.3687399919145,
+   "flagged": 3353,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "mechanism_feature_purity": 1.0,
+   "slices_with_geom_predicate_frac": 1.0,
+   "root_cause_verified_frac": 1.0,
+   "root_cause_specificity": "row-level counterfactual (pad vs scale)",
+   "identity": {
+    "pass1_admitted": 7123,
+    "pass2_admitted": 7123,
+    "identical": true,
+    "sym_diff": 0,
+    "pass1_images": 34765,
+    "pass2_images": 34765
+   },
+   "admitted_share": 0.6799350897289042,
+   "max_gap_class_shape": 0.33671142639979734,
+   "cause_counts": {
+    "admitted": 7123,
+    "per-axis scale mismatch only": 1246,
+    "both pad+scale required": 2005,
+    "border-padding mismatch only": 102
+   }
+  }
+ ],
+ "top_slices": {
+  "1 TFDV-style volume & schema check [bank]": [],
+  "2 Static self-consistency audit [adapter]": [],
+  "3 Slice Finder (lattice, d>=0.2, Bonferroni) [+geom]": [
+   {
+    "slice": "resolution_family=other",
+    "size": 3883,
+    "admission_rate": 0.5330929693535926,
+    "effect": 0.504367979070165,
+    "p_bonf": 2.4370399060660954e-125
+   },
+   {
+    "slice": "anisotropic_scale_flag=1",
+    "size": 3469,
+    "admission_rate": 0.03343903142115878,
+    "effect": 7.602215465461391,
+    "p_bonf": 0.0
+   },
+   {
+    "slice": "cls=baseball_bat",
+    "size": 2839,
+    "admission_rate": 0.5776681930257133,
+    "effect": 0.2968756548132156,
+    "p_bonf": 5.20418579236987e-38
+   },
+   {
+    "slice": "resize_ceil_ne_round=1",
+    "size": 2416,
+    "admission_rate": 0.002483443708609312,
+    "effect": 3.8283396554600087,
+    "p_bonf": 0.0
+   },
+   {
+    "slice": "aspect_ratio_bin=1.34-1.5",
+    "size": 2088,
+    "admission_rate": 0.2385057471264368,
+    "effect": 1.32217984609937,
+    "p_bonf": 0.0
+   }
+  ],
+  "4 SliceLine (alpha=0.95, depth<=3) [+geom]": [
+   {
+    "slice": "resize_ceil_ne_round=1",
+    "size": 2416,
+    "admission_rate": 0.002483443708609312,
+    "score": 1.8439720631716576
+   },
+   {
+    "slice": "anisotropic_scale_flag=1",
+    "size": 3469,
+    "admission_rate": 0.03343903142115878,
+    "score": 1.81790141251081
+   },
+   {
+    "slice": "resolution_family=640x427",
+    "size": 1219,
+    "admission_rate": 0.0,
+    "score": 1.6384514547108884
+   },
+   {
+    "slice": "aspect_ratio_bin=1.34-1.5",
+    "size": 2088,
+    "admission_rate": 0.2385057471264368,
+    "score": 1.1093655192982093
+   },
+   {
+    "slice": "resolution_family=427x640",
+    "size": 321,
+    "admission_rate": 0.0,
+    "score": 0.4363722262947658
+   }
+  ],
+  "5 DivExplorer (sup>=0.02, eps=0.01) [+geom]": [
+   {
+    "slice": "resolution_family=427x640",
+    "size": 321,
+    "admission_rate": 0.0,
+    "divergence": -0.6799350897289042,
+    "t": 154.44912160747154
+   },
+   {
+    "slice": "resolution_family=640x427",
+    "size": 1219,
+    "admission_rate": 0.0,
+    "divergence": -0.6799350897289042,
+    "t": 175.77047496284334
+   },
+   {
+    "slice": "resize_ceil_ne_round=1",
+    "size": 2416,
+    "admission_rate": 0.002483443708609312,
+    "divergence": -0.6774516460202948,
+    "t": 236.64322576660064
+   },
+   {
+    "slice": "anisotropic_scale_flag=1 AND aspect_ratio_bin=1.34-1.5 AND cls=baseball_bat",
+    "size": 628,
+    "admission_rate": 0.0031847133757961776,
+    "divergence": -0.676750376353108,
+    "t": 142.85073121946948
+   },
+   {
+    "slice": "anisotropic_scale_flag=1 AND aspect_ratio_bin=1.5-1.7 AND coco_area_scale=medium",
+    "size": 245,
+    "admission_rate": 0.008163265306122436,
+    "divergence": -0.6717718244227817,
+    "t": 93.72314319476799
+   }
+  ],
+  "3 Slice Finder (lattice, d>=0.2, Bonferroni) [metadata-only]": [
+   {
+    "slice": "resolution_family=other",
+    "size": 3883,
+    "admission_rate": 0.5330929693535926,
+    "effect": 0.504367979070165,
+    "p_bonf": 2.150329328881849e-125
+   },
+   {
+    "slice": "cls=baseball_bat",
+    "size": 2839,
+    "admission_rate": 0.5776681930257133,
+    "effect": 0.2968756548132156,
+    "p_bonf": 4.591928640326356e-38
+   },
+   {
+    "slice": "aspect_ratio_bin=1.34-1.5",
+    "size": 2088,
+    "admission_rate": 0.2385057471264368,
+    "effect": 1.32217984609937,
+    "p_bonf": 0.0
+   },
+   {
+    "slice": "aspect_ratio_bin=1.5-1.7",
+    "size": 1346,
+    "admission_rate": 0.575780089153046,
+    "effect": 0.25019764901279906,
+    "p_bonf": 2.0759330485504776e-15
+   },
+   {
+    "slice": "resolution_family=640x427",
+    "size": 1219,
+    "admission_rate": 0.0,
+    "effect": 2.5836031392445387,
+    "p_bonf": 0.0
+   }
+  ],
+  "4 SliceLine (alpha=0.95, depth<=3) [metadata-only]": [
+   {
+    "slice": "resolution_family=640x427",
+    "size": 1219,
+    "admission_rate": 0.0,
+    "score": 1.6384514547108884
+   },
+   {
+    "slice": "aspect_ratio_bin=1.34-1.5",
+    "size": 2088,
+    "admission_rate": 0.2385057471264368,
+    "score": 1.1093655192982093
+   },
+   {
+    "slice": "resolution_family=other AND shape=wide",
+    "size": 2692,
+    "admission_rate": 0.46545319465081725,
+    "score": 0.49203746927304215
+   },
+   {
+    "slice": "resolution_family=427x640",
+    "size": 321,
+    "admission_rate": 0.0,
+    "score": 0.4363722262947658
+   },
+   {
+    "slice": "resolution_family=other",
+    "size": 3883,
+    "admission_rate": 0.5330929693535926,
+    "score": 0.3509534360202949
+   }
+  ],
+  "5 DivExplorer (sup>=0.02, eps=0.01) [metadata-only]": [
+   {
+    "slice": "resolution_family=427x640",
+    "size": 321,
+    "admission_rate": 0.0,
+    "divergence": -0.6799350897289042,
+    "t": 154.44912160747154
+   },
+   {
+    "slice": "resolution_family=640x427",
+    "size": 1219,
+    "admission_rate": 0.0,
+    "divergence": -0.6799350897289042,
+    "t": 175.77047496284334
+   },
+   {
+    "slice": "aspect_ratio_bin=1.34-1.5 AND coco_area_scale=small AND teacher_conf_quartile=Q1",
+    "size": 361,
+    "admission_rate": 0.17174515235457066,
+    "divergence": -0.5081899373743335,
+    "t": 25.806092772717342
+   },
+   {
+    "slice": "aspect_ratio_bin=1.34-1.5 AND coco_area_scale=small",
+    "size": 705,
+    "admission_rate": 0.19007092198581566,
+    "divergence": -0.4898641677430885,
+    "t": 33.93638062983054
+   },
+   {
+    "slice": "aspect_ratio_bin=1.34-1.5 AND coco_area_scale=medium AND teacher_conf_quartile=Q2",
+    "size": 237,
+    "admission_rate": 0.20253164556962022,
+    "divergence": -0.47740344415928393,
+    "t": 18.39321596510474
+   }
+  ],
+  "6 Admission Accounting (ours)": [
+   {
+    "slice": "root_cause=border-padding mismatch only",
+    "size": 102,
+    "admission_rate": 0.0
+   },
+   {
+    "slice": "root_cause=per-axis scale mismatch only",
+    "size": 1246,
+    "admission_rate": 0.0
+   },
+   {
+    "slice": "root_cause=both pad+scale required",
+    "size": 2005,
+    "admission_rate": 0.0
+   }
+  ]
+ }
+}

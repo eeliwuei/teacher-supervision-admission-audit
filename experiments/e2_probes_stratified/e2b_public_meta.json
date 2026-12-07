@@ -1,0 +1,56 @@
+{
+ "mode": "public",
+ "B": 5000,
+ "delta": 0.01,
+ "n_images": 3863,
+ "strata_counts": {
+  "all": {
+   "images": 3863,
+   "gt_boxes": 1206
+  },
+  "shape=tall": {
+   "images": 905,
+   "gt_boxes": 243
+  },
+  "shape=square": {
+   "images": 168,
+   "gt_boxes": 54
+  },
+  "shape=wide": {
+   "images": 2790,
+   "gt_boxes": 909
+  },
+  "ceil!=round@960": {
+   "images": 1003,
+   "gt_boxes": 303
+  },
+  "ceil==round@960": {
+   "images": 2860,
+   "gt_boxes": 903
+  },
+  "anisotropic@960": {
+   "images": 1381,
+   "gt_boxes": 390
+  },
+  "isotropic@960": {
+   "images": 2482,
+   "gt_boxes": 816
+  }
+ },
+ "size_check": {
+  "source": "Ultralytics val.cache shapes (exif-corrected), 3863 images"
+ },
+ "gt_path": "/deepet/police_ai_video/experiments/kais_rev_20261207_cnrfix/e2_probes_stratified/public_eval/public_val_gt_coco.json",
+ "gt_sha256": {
+  "public_val_gt_coco.json": "385f97c7263d3a4af518eb5d5d4c61bc31f516fd67cbfd9e662ff82960ba8374"
+ },
+ "pred_sha256": {
+  "P-C0-R": "9276e08b30e32ce0adfdcab9bdd9183487084cfdcec8fa470bd8d7d8984849ee",
+  "P-C1-M": "2050a0b9b4b77ac38edeaabd7aa68c6b44cd7ce732d88f61f51f8e69dae56fcb",
+  "P-C4-M": "8e063362cc43f208d0298954cfe8d2935217e0202239e3859ba7ca91a7ffcaaa",
+  "P-C4MixFT-M": "a2d96d4557e1dbf99513c6625650de09264ac5953b1c21497b5438a3ab506888"
+ },
+ "parity_max_abs_diff_map": 4.163336342344337e-17,
+ "parity_max_abs_diff_map50": 5.551115123125783e-17,
+ "elapsed_s": 121.1
+}

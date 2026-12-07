@@ -1,0 +1,75 @@
+{
+  "name": "COCO-Handheld-Curated (E3)",
+  "seed": 42,
+  "source_dataset": "/deepet/police_ai_video/experiments/ccad_yolo26n_public_coco/yolo_dataset_v1",
+  "evidence_bank_sha256": "7b1fbabf669aeb7c6e633f9ec1f50c36ee21db626e716d6d28de118823f12cde",
+  "aspect_bin_rule": "ar=width/height; tall: ar<0.9; square: 0.9<=ar<=1.1; wide: ar>1.1",
+  "source_train_images": 34765,
+  "source_train_positive_images": 6932,
+  "source_train_background_images": 27833,
+  "hard_negative_pool (background with >=1 human confounder object)": 27833,
+  "train_images": 8000,
+  "train_positive_images": 6932,
+  "train_hard_negative_images": 1068,
+  "train_gt_boxes": 11321,
+  "train_gt_boxes_by_class": {
+    "knife": 7013,
+    "scissors": 1321,
+    "baseball_bat": 2987
+  },
+  "e1_rows_in_bank": 10476,
+  "e1_box_eligible_rows_preserved": 10476,
+  "e1_cls_eligible_rows_preserved": 9504,
+  "images_with_e1_rows": 6736,
+  "train_images_by_bin": {
+    "wide": 5905,
+    "tall": 1589,
+    "square": 506
+  },
+  "train_positive_images_by_bin": {
+    "wide": 5117,
+    "tall": 1377,
+    "square": 438
+  },
+  "source_train_images_by_bin": {
+    "tall": 7894,
+    "wide": 24980,
+    "square": 1891
+  },
+  "hard_negative_by_bin": {
+    "tall": 212,
+    "square": 68,
+    "wide": 788
+  },
+  "e1_rows_by_bin": {
+    "wide": 7814,
+    "tall": 2042,
+    "square": 620
+  },
+  "val_images": 3863,
+  "val_gt_boxes": 1206,
+  "val_gt_boxes_by_class": {
+    "knife": 757,
+    "baseball_bat": 289,
+    "scissors": 160
+  },
+  "val_images_by_bin": {
+    "tall": 880,
+    "wide": 2766,
+    "square": 217
+  },
+  "val_gt_boxes_by_bin": {
+    "tall": 240,
+    "wide": 906,
+    "square": 60
+  },
+  "sha256": {
+    "splits/train.txt": "cafd79f14591c03f5e64ca45a9bd425dfd85a0449fec570756656c6bea10e450",
+    "splits/val.txt": "b0b8feb5aa8edca42f8a233efdc39e15c60389d8edf63d3d54225178abf08a11",
+    "dataset.yaml": "eaabd7a30b0622a23fbdbdb9790acd4a94681686a798ca649e6240c14f74cbb7",
+    "val_gt_coco.json": "3a7d3a0394c7b22ff36098a87dd2d0704768429c35f019d9ec5e05f04c00abb9",
+    "image_meta.json": "caccb244560ecff5f33e24827ac3dd48758552d5e455751db79a91128633ff33"
+  },
+  "labels_train_concat_sha256": "44fcf02ef20b8ea26c09e6f8a0c9975e7be0936bd9f5023daac97702fe40e12e",
+  "labels_val_concat_sha256": "c49c44fa74401681d122d0c50b0b09498323b6db81c906fe56b955a41945ba3f"
+}

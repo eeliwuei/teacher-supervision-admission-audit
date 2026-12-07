@@ -1,0 +1,9 @@
+{
+ "arm": "P-C1-M",
+ "checkpoint": "/deepet/police_ai_video/experiments/ccad_yolo26n_public_coco/models/students/P-C1-M_seed42_public/weights/last.pt",
+ "checkpoint_sha256": "2da0eb2b25899e701bed37551e196a9b4634e0551854d261881f93a615499e50",
+ "ultra_map50_95": 0.13194155616691974,
+ "ultra_map50": 0.23985735793576524,
+ "ultra_map75": 0.12572410467469594,
+ "elapsed_s": 781.0
+}

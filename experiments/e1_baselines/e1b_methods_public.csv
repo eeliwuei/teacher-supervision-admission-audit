@@ -1,0 +1,10 @@
+method,featureset,alert,runtime_ms,flagged,precision,recall,f1,mechanism_feature_purity,slices_with_geom_predicate_frac,root_cause_verified_frac,root_cause_specificity,self_iou_min,n_tests,n_evaluated,n_itemsets,admitted_share,max_gap_class_shape
+1 TFDV-style volume & schema check,bank,No,1.621057017473504,0,,0.0,0.0,,,0.0,none,,,,,,
+2 Static self-consistency audit,adapter,No,1824.7633340070024,0,,0.0,0.0,,,0.0,none,1.0,,,,,
+"3 Slice Finder (lattice, d>=0.2, Bonferroni)",+geom,Yes,68.99778899969533,6578,0.5097294010337489,1.0,0.6752592890947537,0.4,0.4,0.0,correlational slice,,34.0,,,,
+"4 SliceLine (alpha=0.95, depth<=3)",+geom,Yes,35.277388989925385,3942,0.8505834601725013,1.0,0.9192597669636737,0.4,0.4,0.0,correlational slice,,,99.0,,,
+"5 DivExplorer (sup>=0.02, eps=0.01)",+geom,Yes,194.67111802077852,2641,0.9962135554714123,0.7846704443781688,0.877877877877878,0.2,0.6,0.0,correlational slice,,,,1020.0,,
+"3 Slice Finder (lattice, d>=0.2, Bonferroni)",metadata-only,Yes,61.68616400100291,6650,0.47398496240601506,0.9400536832687146,0.6302109367189843,0.0,0.0,0.0,correlational slice,,30.0,,,,
+"4 SliceLine (alpha=0.95, depth<=3)",metadata-only,Yes,27.364559995476156,5720,0.5861888111888112,1.0,0.7391160586355119,0.0,0.0,0.0,correlational slice,,,66.0,,,
+"5 DivExplorer (sup>=0.02, eps=0.01)",metadata-only,Yes,98.3352760085836,1889,0.9036527263102171,0.5090963316433045,0.6512781381152232,0.0,0.0,0.0,correlational slice,,,,475.0,,
+6 Admission Accounting (ours),2-pass runtime + counterfactual geometry,Yes,539.3687399919145,3353,1.0,1.0,1.0,1.0,1.0,1.0,row-level counterfactual (pad vs scale),,,,,0.6799350897289042,0.33671142639979734

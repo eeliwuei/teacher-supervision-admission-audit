@@ -1,0 +1,23 @@
+{
+ "stock": {
+  "batches": 160,
+  "labels": 7134,
+  "has_box": 4514,
+  "mismatch": 0,
+  "reused_images": 2560
+ },
+ "legacy": {
+  "batches": 160,
+  "labels": 7134,
+  "has_box": 3780,
+  "mismatch": 0,
+  "reused_images": 2560
+ },
+ "fix": {
+  "batches": 160,
+  "labels": 7134,
+  "has_box": 6630,
+  "mismatch": 0,
+  "reused_images": 2560
+ }
+}

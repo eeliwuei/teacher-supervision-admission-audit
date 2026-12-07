@@ -1,124 +1,112 @@
-# Teacher-supervision admission audit
+# Supplementary File 2: Reproducibility package
 
-An audit script and the evidence files for measuring how much stored teacher supervision a geometry-consistency gate admits in detector distillation.
+Supplement to *When Geometry Checks Become Silent Supervision Filters: Runtime Auditing, Subgroup Discovery, and Empirical Impact in Detector Distillation*.
 
-## What this is
+The E1 and E2b analyses in `experiments/e1_baselines/` and `experiments/e2_probes_stratified/` are from a rerun of
+7 December 2026 in which the `resize_ceil_ne_round` flag is evaluated after the dataloader's clamp to the canvas size.
+Admission counts, attachment baselines and root causes are identical to the first run; only quantities that use that flag changed.
 
-In detector distillation, stored teacher outputs are re-attached to training batches. In the measured pipeline a geometry-consistency gate at IoU 0.999 admitted 6,434 of 9,334 teacher-evidence rows (68.9%), because two code paths resize images by different conventions. This repository holds the audit script, the evidence files of the measurement and of two pre-specified experiments, and the commands to recompute the reported numbers. No image, annotation, training code or checkpoint is included.
+## What is here
 
-![Rows admitted by the gate, by class, image shape, source and object size](assets/fig_admission.png)
+| path | content |
+|---|---|
+| `admission_audit.py` | Stand-alone admission audit (numpy only). `python3 admission_audit.py --selftest` |
+| `scripts/build_publication_figures.py` | Rebuilds Fig. 1–4 of the article from the tables in `experiments/` |
+| `experiments/e1_baselines/` | E1a (attachment baselines, threshold sweep) and E1b (slice discovery): code and result tables |
+| `experiments/e2_probes_stratified/` | E2a (FGD / YOLOX / Ultralytics geometry probes) and E2b (stratified re-evaluation): code and result tables |
+| `experiments/e3_public_coco/` | E3 (43 public-COCO training runs): frozen protocol, code, per-run / per-arm / contrast tables, gate audit |
+| `experiments/derived_aggregates/` | Small aggregate tables read by the figure script |
+| `SHA256SUMS.txt` | SHA-256 of every file in this package (`shasum -a 256 -c SHA256SUMS.txt`) |
 
-## Key numbers
+## Data availability and what is deliberately absent
 
-All numbers in this table are copied from `evidence/scrubbed/kais_v4/audit_out/runtime_gate/runtime_gate_analysis.txt` (pass 1: line 5 and lines 8-10, 21-24, 26-28, 30-32). Pass 2 gives the same numbers (line 62 and lines 65-89 of the same file). `n` is the number of box-eligible teacher-evidence rows; `rate` is admitted / n.
+Two benchmarks are used in the article.
 
-| Stratum | Level | n | admitted | rejected | rate |
-|---|---|---:|---:|---:|---:|
-| Overall | all rows | 9334 | 6434 | 2900 | 0.6893 |
-| Class | gun | 5371 | 3576 | 1795 | 0.6658 |
-| Class | knife | 3457 | 2615 | 842 | 0.7564 |
-| Class | stick | 506 | 243 | 263 | 0.4802 |
-| Source | D2 | 5470 | 3839 | 1631 | 0.7018 |
-| Source | D3 | 2134 | 1894 | 240 | 0.8875 |
-| Source | D4 | 1564 | 695 | 869 | 0.4444 |
-| Source | other | 166 | 6 | 160 | 0.0361 |
-| Image shape | square | 1743 | 1743 | 0 | 1.0000 |
-| Image shape | tall | 930 | 307 | 623 | 0.3301 |
-| Image shape | wide | 6661 | 4384 | 2277 | 0.6582 |
-| Object size | large>=96^2 | 7075 | 4653 | 2422 | 0.6577 |
-| Object size | medium | 2037 | 1580 | 457 | 0.7757 |
-| Object size | small<32^2 | 222 | 201 | 21 | 0.9054 |
+**Public COCO subset (knife / baseball bat / scissors).** Row-level outputs are included:
+`e1_baselines/e1a_rows_public.csv` (one line per teacher row, 10,476 lines) and
+`e3_public_coco/audit/gate_audit_rows.csv` (10,476 lines), plus the validation ground truth and student
+predictions in `e2_probes_stratified/public_eval/`. Image identifiers are COCO 2017 identifiers; images are
+not redistributed. Tables derived from COCO annotations inherit the COCO annotation licence (CC BY 4.0).
 
-The file calls the image-shape stratum "image aspect" and the object-size stratum "size bin".
+**Industrial weapon benchmark (restricted).** Images, labels, box coordinates, image identifiers and
+per-row outputs are not included and cannot be shared. Only aggregate tables are provided:
 
-## Quick start
+- `e1_baselines/e1a_baselines_weapon.csv` — one line per attachment method (counts, rates, gaps)
+- `e1_baselines/e1b_methods_weapon.csv` — one line per validation / slice-discovery configuration
+- `e2_probes_stratified/e2b_weapon_contrasts.csv` — paired mAP contrasts with intervals, per stratum
+- `e2_probes_stratified/e2b_weapon_endpoints_stratified.csv` — mAP per training run and stratum
+- `derived_aggregates/` — stratum sizes and admission rates for the seven strata of Fig. 1a, root-cause
+  counts (Fig. 2c), validation stratum sizes (Fig. 4a)
 
-Run from the repository root. The first command needs a POSIX shell and `sha256sum` or `shasum`. The second needs Python 3 (standard library only). The third needs numpy.
+Binary batch dumps (`runtime_dump_*.pkl`), model weights and server logs are omitted for both benchmarks.
 
-    sh scripts/verify_manifest.sh
-    sh scripts/recompute_gate.sh
-    python3 admission_audit/admission_audit.py --csv admission_audit/example_boxes.csv --strata image_shape
+## Rebuilding the figures
 
-1. `verify_manifest.sh` checks the SHA-256 of every file under `evidence/` against `evidence/MANIFEST.sha256` (555 files).
-2. `recompute_gate.sh` recomputes the run-time gate summary from the files in `evidence/gate_rows_nocoord/` and compares it byte for byte with the filed summary. The folder holds per-row files for the rows of the sources D3 and D4. For the other rows it holds count cells, totals and sorted value lists.
-3. The third command runs the audit script on 16 synthetic box pairs. The example is an illustration, not a result of the paper.
+```
+python3 scripts/build_publication_figures.py --out figures_out --previews figures_out/previews
+```
 
-Expected outputs are in [docs/REPRODUCE.md](docs/REPRODUCE.md).
+Requires Python >= 3.10, numpy, pandas, matplotlib >= 3.7; `pdftoppm` (poppler) is used for the PNG
+previews if present. The script reads only the tables in `experiments/`; no number is typed into it.
 
-## Run the check on your own pipeline
-
-`admission_audit/admission_audit.py` takes two row-aligned sets of boxes for the same objects: the boxes as one code path places them (path A, for example the path that produced the stored teacher boxes) and as the other code path places them (path B, for example the data loader of the student). Boxes are `x1, y1, x2, y2` in pixels of the same canvas. A row is admitted when the IoU of its two boxes is at least `--threshold` (default 0.999).
-
-Two input forms:
-
-    # one CSV, columns ax1,ay1,ax2,ay2 (path A) and bx1,by1,bx2,by2 (path B);
-    # any further column can be a stratum
-    python3 admission_audit/admission_audit.py --csv rows.csv --strata class,source
-
-    # two .npy arrays of shape (N, 4), row-aligned (no strata in this form)
-    python3 admission_audit/admission_audit.py --npy-a a.npy --npy-b b.npy
-
-Options: `--threshold T`, `--json FILE` (writes the same content as JSON), `--selftest` (synthetic check). The output gives the rows total and admitted, the share admitted at IoU 0.5, 0.9, 0.99 and 0.999, quantiles of IoU and of the per-edge offsets in pixels, and the counts per stratum. From Python, `audit(box_a, box_b, strata=None, threshold=0.999)` returns the same content as a dictionary.
-
-The script does not read images and does not run a detector. You export the box pairs from your own two code paths. See [admission_audit/README.md](admission_audit/README.md) for a runnable example.
-
-## Repository layout
-
-    README.md            this page
-    CITATION.cff         title and repository URL; to be completed on publication
-    requirements.txt     what the scripts need
-    admission_audit/     admission_audit.py, a synthetic example CSV, README.md with usage
-    scripts/             verify_manifest.sh, recompute_gate.sh, recompute_analyses.sh, make_fig_admission.py
-    assets/              fig_admission.png, the figure above
-    docs/                REPRODUCE.md, DATA_NOTES.md
-    evidence/            the evidence files (Online Resource 13 of the paper)
-        README.md            what each file is and how each result is recomputed
-        EXCLUDED.md          what is not included and what a reader loses
-        MANIFEST.sha256      SHA-256 of every file under evidence/
-        as_filed/            byte-for-byte copies of filed files: protocol, addenda, analysis scripts, results, predictions
-        scrubbed/            copies with server paths, host names and user names replaced; SCRUB_TABLE.tsv
-        tools/               scrub.py, recompute.py, recompute_map.py, admission_audit.py, make_fig_admission.py, file lists, example rules
-        _test_out/           outputs of the test runs of 21 and 22 Nov 2026
-        gate_rows_nocoord/   run-time gate measurement without coordinates: per-row files (D3, D4), counts and value lists (other rows), analysis script
-
-The wrappers in `scripts/` write their outputs to `_out/` in the repository root. They do not write into `evidence/`.
-
-## Reproducing the paper's results
-
-`evidence/` holds the files of the run-time gate measurement and of the two pre-specified experiments (the schedule-by-seed order experiment and the mechanism experiment with its same-card control). Each row below recomputes a filed result and compares it with the filed file. Details, expected outputs and limits are in [docs/REPRODUCE.md](docs/REPRODUCE.md).
-
-| Result | Command | Compared with |
+| figure | experiment | tables read |
 |---|---|---|
-| Integrity of all evidence files | `sh scripts/verify_manifest.sh` | `evidence/MANIFEST.sha256` |
-| Run-time gate: admitted count, strata, pass comparison. For the 5,636 rows of D2 and of the pooled sources the inputs are counts, flags and totals supplied by the authors; see `evidence/gate_rows_nocoord/README.txt` | `sh scripts/recompute_gate.sh` | `evidence/scrubbed/kais_v4/audit_out/runtime_gate/runtime_gate_analysis.txt` |
-| Order contrast table and mechanism contrasts Q1-Q6 | `sh scripts/recompute_analyses.sh order` | `evidence/as_filed/kais_v4/analysis/results_final_sbs_20261115T011951Z.json` |
-| Image-resampling intervals of the contrasts | `sh scripts/recompute_analyses.sh a04` | `evidence/as_filed/kais_v4/analysis/a04_contrasts_20261115T012010Z.json` |
-| Same-card comparison | `sh scripts/recompute_analyses.sh add06` | `evidence/as_filed/kais_v4/analysis/results_add06_20261121T045950Z.json` |
-| Byte identity of the seven prediction pairs | `sh scripts/recompute_analyses.sh pairs` | field `card_pairs` of the same-card results file |
-| Filed digests of the analysis and launch scripts | `sh scripts/recompute_analyses.sh digests` | `evidence/as_filed/kais_v4/ANALYSIS_ADDENDUM_06.sha256`, `ANALYSIS_CODE_RECORD_01.md` |
-| Endpoint values (mAP50-95, AP50, AP75, per class) of the 46 runs from the prediction files. Needs Online Resource 10 of the paper and the two providers' annotation files; see docs/REPRODUCE.md, section 3a | `python3 evidence/tools/recompute_map.py --or10 <S8_File> --mode full` | `evidence/scrubbed/eval/factorial_v3_freeze/<run>/metrics_unified.json` |
+| Fig. 1 | E1a | `e1a_baselines_{public,weapon}.csv`, `derived_aggregates/e1a_strata.csv` |
+| Fig. 2 | E1b | `e1b_methods_{public,weapon}.csv`, `derived_aggregates/e1a_root_cause.csv` |
+| Fig. 3 | E2a | `e2a_fgd_train_val.csv`, `e2a_yolox_ultralytics.csv` |
+| Fig. 4 | E2b, E3 | `e2b_weapon_contrasts.csv`, `e2b_weapon_endpoints_stratified.csv`, `derived_aggregates/e2b_weapon_strata_counts.csv`, `e3_public_coco/results/{e3_runs,e3_arm_summary,e3_contrasts,e3_kd_loss_stats}.csv` |
 
-The five rows before the last one need numpy and scipy. The last row needs numpy and pycocotools. Exact equality with the filed values depends on the library versions (see `requirements.txt` and docs/REPRODUCE.md).
+## Re-running the experiments
 
-## What is not here
+The analysis and training scripts are the ones that produced the tables. They contain absolute paths of
+the authors' server (`/deepet/...`) and expect the Ultralytics environment, the COCO subset and the cached
+teacher outputs (evidence bank), which are not part of this package; edit the path constants at the top of
+`e1_common.py`, `e2a_public_codebase_probes.py`, `e2b_stratified_eval.py` and `e3_public_coco/code/e3_common.py`.
+Environment used: Python 3.10.12, ultralytics 8.4.24, torch 2.6.0+cu124, faster_coco_eval 1.7.2,
+numpy 2.2.6, scipy 1.13.0, pandas 2.3.3.
 
-From `evidence/EXCLUDED.md`, which gives the reason and what a reader loses for each item:
+| step | script | needs |
+|---|---|---|
+| E1 real-batch dump | `e1_baselines/e1_dump_runtime_batches.py` | dataset, evidence bank, training pipeline |
+| E1a baselines | `e1_baselines/e1a_supervision_baselines.py` | the batch dump |
+| E1b slice discovery | `e1_baselines/e1b_slice_discovery.py` | E1a row table |
+| E2a probes | `e2_probes_stratified/e2a_public_codebase_probes.py` | COCO label caches (image sizes and boxes) |
+| E2b stratified evaluation | `e2_probes_stratified/e2b_stratified_eval.py` | COCO-format ground truth and predictions (public ones are in `public_eval/`) |
+| E3 training suite | `e3_public_coco/code/` (`e3_build_dataset.py` -> `e3_gate_audit.py` -> `e3_make_masks.py` -> `e3_queue.py` / `e3_train.py` -> `e3_eval.py` -> `e3_aggregate.py`) | one GPU, the protocol in `PROTOCOL_E3_PUBLIC_COCO.md` |
 
-- No images.
-- No annotations: the ground-truth files of the validation images and the row-level files with box coordinates or image paths are withheld. They include rows from sources whose annotations are restricted.
-- No training code. The patches that define the conditions of the mechanism experiment are withheld, so the launch scripts under `evidence/as_filed/` cannot run.
-- No checkpoints. Predictions cannot be regenerated. The endpoint values can be recomputed from the filed predictions only together with Online Resource 10 of the paper (last row of the table above).
-- No training logs.
-- No mask files and no row-key lists of the masked runs. Only the counts per pass in the admission logs remain.
-- No original per-row files of the run-time gate measurement. `evidence/gate_rows_nocoord/` holds per-row files without coordinates for the 3,698 rows of the sources D3 and D4. For the other 5,636 rows it holds count cells, totals, sorted value lists and bin counts, and no per-row record.
-- No evaluation directories of the best-checkpoint and internal-split sensitivity analyses. Their result files can be read but not recomputed.
+`e3_public_coco/ref_stock/` holds reference copies of pipeline modules that the E3 code patches in memory;
+they are not runnable on their own.
 
-See also [docs/DATA_NOTES.md](docs/DATA_NOTES.md).
+## Column guide for the public row tables
 
-## Paper
+`e1a_rows_public.csv`: `image_id`, `query_id`, `matched_gt_id` (COCO identifiers); `cls`; `shape`
+(square: w0 = h0, tall: h0 > w0, wide otherwise); `w0`, `h0` (original size); `coco_area_scale`;
+`resize_ceil_ne_round`, `anisotropic_scale_flag` (geometry diagnostics at canvas 960); `runtime_pad_total`,
+`runtime_pad_parity`; `multi_instance`; `teacher_top1_score`; `admitted_runtime` (stock gate, IoU >= 0.999);
+`admitted_legacy_floatpad`; `oracle_iou_library`; `stock_iou_to_oracle_label`, `floatpad_iou_to_oracle_label`;
+`iou_padfix_only`, `iou_scalefix_only` (counterfactual re-mappings used for root-cause attribution).
 
-The accompanying paper is under review; the citation will be added on publication.
+`gate_audit_rows.csv`: `aspect_bin` uses the E3 rule (tall: w/h < 0.9, square: 0.9–1.1, wide: > 1.1), which
+differs from `shape` above; `gate_iou_{stock,legacy,fix}` and `admitted_{stock,legacy,fix}` per mapping.
 
-## License
+`e3_kd_loss_stats.csv`: per-run means over optimizer steps of the raw box / class distillation losses, the
+task loss and their ratio (`mean_kd_to_human_loss_ratio`), taken from each run's `e3_run_info.json`.
 
-The code and documentation of this repository are released under the MIT License (see [LICENSE](LICENSE)). Files derived from the third-party data sets remain subject to the terms of those data sets; see [docs/DATA_NOTES.md](docs/DATA_NOTES.md).
+## Known differences between the prose reports and the result files
+
+`e3_public_coco/E3_COMPLETE_RESULTS.md` is the report written when the suite finished and is included
+unedited. Where its prose differs from the machine-readable files, the files are authoritative and the
+article follows them:
+
+- Cells with nominal p < 0.05: the report lists three; `results/e3_contrasts.csv` has seven of 132
+  (three on `stockgeom_differs`, three on `stockgeom_same`, one on `tall`; none on `overall`).
+- Criterion self-test: the report says 70 batches; `audit/selftest.json` records 30. The cache check
+  (480 batches) is 3 mappings x 160 batches in `audit/selftest_cache.json`.
+- FGDMaskPadFixed seed 42: the report gives a mask hit rate of 1.000; `results/e3_runs.csv` records
+  0.999828, with 52,206 box-distillation matches against 52,191 for FixAll seed 42. The two runs are the
+  same treatment and near-identical, not provably identical.
+- KD-to-task loss ratio: 0.260-0.277 for uniform thinning (U10 to FixAll), the geometry gates, SoftIoU,
+  FGDMaskUnpadded and TallStarved50; ConfSel is 0.244 (`results/e3_kd_loss_stats.csv`).
+- Shape strata: E1/E2b files use square = (w0 = h0); E3 files use aspect bins (square: 0.9 <= w/h <= 1.1).
+- Weapon suite: 22 training runs give 15 distinct prediction sets (7 same-card reruns are byte-identical
+  to their twins); with the 43 public runs this is 65 training runs and 58 distinct prediction sets.

@@ -1,0 +1,36 @@
+{
+ "batches": 30,
+ "max_abs_diff_e3_vs_stock": 0.0,
+ "max_abs_diff_weighted_ones_vs_stock": 5.960464477539063e-08,
+ "max_abs_diff_padfixed_vs_stock": 0.0,
+ "labels": 1479,
+ "has_box": 1369,
+ "kd_matches_stock": 1362,
+ "kd_matches_unpadded": 948,
+ "last_kd_loss_stock": 0.620901346206665,
+ "fgd": {
+  "padfixed_selected": 1362,
+  "padfixed_hit": 1362,
+  "padfixed_selected_wide": 1019,
+  "padfixed_hit_wide": 1019,
+  "padfixed_selected_tall": 293,
+  "padfixed_hit_tall": 293,
+  "padfixed_selected_square": 50,
+  "padfixed_hit_square": 50,
+  "unpadded_selected": 1362,
+  "unpadded_hit": 948,
+  "unpadded_selected_wide": 1019,
+  "unpadded_hit_wide": 705,
+  "unpadded_selected_tall": 293,
+  "unpadded_hit_tall": 193,
+  "unpadded_selected_square": 50,
+  "unpadded_hit_square": 50
+ },
+ "padfixed_hit_rate": 1.0,
+ "unpadded_hit_rate": 0.6960352422907489,
+ "unpadded_hit_rate_by_bin": {
+  "tall": 0.658703071672355,
+  "square": 1.0,
+  "wide": 0.6918547595682041
+ }
+}

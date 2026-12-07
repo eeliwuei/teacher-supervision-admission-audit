@@ -1,0 +1,169 @@
+{
+  "images_seen": 8000,
+  "resized_shape_counts": {
+    "(960, 960)": 8000
+  },
+  "e1_rows": 10476,
+  "threshold": 0.999,
+  "label_level": {
+    "stock": {
+      "labels": 11319,
+      "admitted": 7123,
+      "unmatched": 3942,
+      "no_teacher": 254
+    },
+    "legacy": {
+      "labels": 11319,
+      "admitted": 5985,
+      "unmatched": 5080,
+      "no_teacher": 254
+    },
+    "fix": {
+      "labels": 11319,
+      "admitted": 10476,
+      "unmatched": 589,
+      "no_teacher": 254
+    }
+  },
+  "crosscheck_vs_stock_function": {
+    "stock": {
+      "labels": 11319,
+      "has_box_stock_fn": 7123,
+      "has_box_replica": 7123,
+      "mismatch_batches": 0
+    },
+    "legacy": {
+      "labels": 11319,
+      "has_box_stock_fn": 5985,
+      "has_box_replica": 5985,
+      "mismatch_batches": 0
+    },
+    "fix": {
+      "labels": 11319,
+      "has_box_stock_fn": 10476,
+      "has_box_replica": 10476,
+      "mismatch_batches": 0
+    }
+  },
+  "by_mapping": {
+    "stock": {
+      "admitted_rows": 7123,
+      "admitted_fraction": 0.6799350897289042,
+      "admitted_cls_allowed": 6459,
+      "admitted_by_bin": {
+        "wide": [
+          5203,
+          7814
+        ],
+        "tall": [
+          1378,
+          2042
+        ],
+        "square": [
+          542,
+          620
+        ]
+      },
+      "admitted_by_stock_geometry": {
+        "same": [
+          7117,
+          8060
+        ],
+        "differs": [
+          6,
+          2416
+        ]
+      },
+      "admitted_by_class": {
+        "0": 4658,
+        "2": 825,
+        "1": 1640
+      },
+      "rejected_gate_iou_quantiles": {
+        "0.0": 0.7023115158081055,
+        "0.01": 0.8485380411148071,
+        "0.1": 0.943227231502533,
+        "0.5": 0.9865260124206543,
+        "0.9": 0.9972849488258362,
+        "1.0": 0.9989993572235107
+      }
+    },
+    "legacy": {
+      "admitted_rows": 5985,
+      "admitted_fraction": 0.5713058419243986,
+      "admitted_cls_allowed": 5407,
+      "admitted_by_bin": {
+        "wide": [
+          4292,
+          7814
+        ],
+        "tall": [
+          1180,
+          2042
+        ],
+        "square": [
+          513,
+          620
+        ]
+      },
+      "admitted_by_stock_geometry": {
+        "same": [
+          5955,
+          8060
+        ],
+        "differs": [
+          30,
+          2416
+        ]
+      },
+      "admitted_by_class": {
+        "0": 4021,
+        "2": 691,
+        "1": 1273
+      },
+      "rejected_gate_iou_quantiles": {
+        "0.0": 0.7023115158081055,
+        "0.01": 0.8624430894851685,
+        "0.1": 0.9473937749862671,
+        "0.5": 0.9871082305908203,
+        "0.9": 0.9971968531608582,
+        "1.0": 0.9989999532699585
+      }
+    },
+    "fix": {
+      "admitted_rows": 10476,
+      "admitted_fraction": 1.0,
+      "admitted_cls_allowed": 9504,
+      "admitted_by_bin": {
+        "wide": [
+          7814,
+          7814
+        ],
+        "tall": [
+          2042,
+          2042
+        ],
+        "square": [
+          620,
+          620
+        ]
+      },
+      "admitted_by_stock_geometry": {
+        "same": [
+          8060,
+          8060
+        ],
+        "differs": [
+          2416,
+          2416
+        ]
+      },
+      "admitted_by_class": {
+        "0": 6415,
+        "2": 1222,
+        "1": 2839
+      },
+      "rejected_gate_iou_quantiles": {}
+    }
+  }
+}
