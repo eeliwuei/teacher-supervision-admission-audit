@@ -6,6 +6,10 @@ The E1 and E2b analyses in `experiments/e1_baselines/` and `experiments/e2_probe
 7 December 2026 in which the `resize_ceil_ne_round` flag is evaluated after the dataloader's clamp to the canvas size.
 Admission counts, attachment baselines and root causes are identical to the first run; only quantities that use that flag changed.
 
+The stock gate studied in the article admits a row only if IoU > 0.999 (strict inequality). The stand-alone
+`admission_audit.py` is a general audit and counts rows with IoU >= threshold. No row of either benchmark has a gate
+IoU of exactly 0.999, so the two conventions give the same counts on these data.
+
 ## What is here
 
 | path | content |
@@ -82,7 +86,7 @@ they are not runnable on their own.
 `e1a_rows_public.csv`: `image_id`, `query_id`, `matched_gt_id` (COCO identifiers); `cls`; `shape`
 (square: w0 = h0, tall: h0 > w0, wide otherwise); `w0`, `h0` (original size); `coco_area_scale`;
 `resize_ceil_ne_round`, `anisotropic_scale_flag` (geometry diagnostics at canvas 960); `runtime_pad_total`,
-`runtime_pad_parity`; `multi_instance`; `teacher_top1_score`; `admitted_runtime` (stock gate, IoU >= 0.999);
+`runtime_pad_parity`; `multi_instance`; `teacher_top1_score`; `admitted_runtime` (stock gate, IoU > 0.999, strict);
 `admitted_legacy_floatpad`; `oracle_iou_library`; `stock_iou_to_oracle_label`, `floatpad_iou_to_oracle_label`;
 `iou_padfix_only`, `iou_scalefix_only` (counterfactual re-mappings used for root-cause attribution).
 
