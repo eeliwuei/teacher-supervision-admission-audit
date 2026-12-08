@@ -1,6 +1,6 @@
-# Supplementary File 2: Reproducibility package
+# Reproducibility package
 
-Supplement to *When Geometry Checks Become Silent Supervision Filters: Runtime Auditing, Subgroup Discovery, and Empirical Impact in Detector Distillation*.
+Research files of the article *When Geometry Checks Become Silent Supervision Filters: Runtime Auditing, Subgroup Discovery, and Empirical Impact in Detector Distillation*.
 
 The E1 and E2b analyses in `experiments/e1_baselines/` and `experiments/e2_probes_stratified/` are from a rerun of
 7 December 2026 in which the `resize_ceil_ne_round` flag is evaluated after the dataloader's clamp to the canvas size.
